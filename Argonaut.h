@@ -224,7 +224,7 @@ namespace Argonaut
 
     // --- Helper for static_assert ---
     template<typename T>
-    struct always_false : std::false_type {};
+    struct AlwaysFalse : std::false_type {};
 
     /**
      * @brief Main converter template.
@@ -236,7 +236,7 @@ namespace Argonaut
         static T Convert(const std::string& value)
         {
             // If this line compiles, the user called it with an unsupported T type.
-            static_assert(always_false<T>::value, 
+            static_assert(AlwaysFalse<T>::value, 
                 "Argonaut: No conversion defined for this type. Please specialize Argonaut::ArgumentConverter<T>.");
             return T{};
         }
